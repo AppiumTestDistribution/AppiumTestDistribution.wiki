@@ -135,3 +135,5 @@ FRAMEWORK=cucumber
 ```
 Platform=android mvn clean -Dtest=RunnerCukes test
 ```
+
+PS: If you encounter the following error `cucumber.runtime.CucumberException: java.io.IOException: Failed to create directory` try to run the tests without the `clean` goal.
