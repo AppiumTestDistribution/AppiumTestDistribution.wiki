@@ -6,13 +6,14 @@ public class RunnerCukes {
     @Test
     public  void testCukesRunner() throws Exception {
         ParallelThread parallelThread = new ParallelThread();
-        parallelThread.runner("");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+        parallelThread.runner("output");
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+    }
 }
 
 ```
 
-2.Extend your Steps to ExtentCucumberFormatter(It is a part of dependencies which takes care of starting appium server before every feature and destroys the appium server after the feature)
+2. Extend your Steps to ExtentCucumberFormatter(It is a part of dependencies which takes care of starting appium server before every feature and destroys the appium server after the feature)
 
 ```
 public class SampleSteps extends ExtentCucumberFormatter {
@@ -33,7 +34,12 @@ public class SampleSteps extends ExtentCucumberFormatter {
 
 ```
 
-3. Make sure your pom.xml is as below 
+3. Make sure to change the framework property at the `config.properties` file to cucumber
+```
+FRAMEWORK=cucumber
+```
+
+4. Make sure your pom.xml is as below 
 
 ```
 <repositories>
@@ -71,6 +77,15 @@ public class SampleSteps extends ExtentCucumberFormatter {
                 <version>2.18.1</version>
             </plugin>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>com.github.saikrishna321</groupId>
                 <artifactId>cucumber-jvm-parallel-plugin</artifactId>
                 <version>2.0.9</version>
@@ -99,12 +114,12 @@ public class SampleSteps extends ExtentCucumberFormatter {
                             <!-- CucumberOptions.monochrome property -->
                             <monochrome>true</monochrome>
                             <!-- The tags to run, maps to CucumberOptions.tags property -->
-                            <tags>"@complete", "@accepted"</tags>
+                            <tags>"@smoke"</tags>
                             <!-- If set to true, only feature files containing the required tags shall be generated. -->
                             <!-- Excluded tags (~@notMe) are ignored. -->
                             <filterFeaturesByTags>false</filterFeaturesByTags>
                             <!-- Generate TestNG runners instead of JUnit ones. -->
-                            <useTestNG>false</useTestNG>
+                            <useTestNG>true</useTestNG>
                         </configuration>
                     </execution>
                 </executions>
@@ -118,5 +133,5 @@ public class SampleSteps extends ExtentCucumberFormatter {
 ###Run Test from CommandLine
 
 ```
-mvn clean -Dtest=RunnerCukes test
+Platform=android mvn clean -Dtest=RunnerCukes test
 ```
