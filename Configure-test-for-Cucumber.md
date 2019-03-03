@@ -5,7 +5,7 @@ public class RunnerCukes {
 
     @Test
     public  void testCukesRunner() throws Exception {
-        ParallelThread parallelThread = new ParallelThread();
+        ATDRunner parallelThread = new ATDRunner();
         parallelThread.runner("output");
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
     }
