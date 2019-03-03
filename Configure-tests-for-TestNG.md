@@ -6,16 +6,16 @@
 
         @Test
         public void testApp() throws Exception {
-            ParallelThread parallelThread = new ParallelThread();
-            //parallelThread.runner(package_name_where_test_located);
-            parallelThread.runner("com.paralle.tests");
+            ATDRunner atdRunner = new ATDRunner();
+            //atdRunner.runner(package_name_where_test_located);
+            atdRunner.runner("com.paralle.tests");
         }
     }
 
 ** Run lists of tests ** 
      @Test
         public void testApp() throws Exception {
-          ParallelThread parallelThread = new ParallelThread();
+          ATDRunner parallelThread = new ATDRunner();
           List<String> tests = new ArrayList<>();
           tests.add("HomePageTest2");
           tests.add("HomePageTest3");
@@ -25,7 +25,7 @@
 ** Run lists of tests from mulitple packages **
      @Test
         public void testApp() throws Exception {
-          ParallelThread parallelThread = new ParallelThread();
+          ATDRunner parallelThread = new ATDRunner();
           List<String> tests = new ArrayList<>();
           tests.add("HomePageTest2");
           tests.add("HomePageTest3");
@@ -58,8 +58,11 @@ public class RunnerCukes {
     LISTENERS=listerner2,listerner2 (user can add custom listeners here, comma separated)
     MAX_RETRY_COUNT=2 (Provide any retry count on failures, this is applied to all tests globally)
     
+    
     ## Default path to capability json is root/caps/capabilities.json if the location of the capabilities.json is changed make sure you mention as below 
     CAPS=relative/absolute
+    SUITE_NAME=testApp
+    CATEGORY=sanity 
     ```
 3. If you want to specify android/iOS capabilities 
    (https://github.com/saikrishna321/PageObjectPatternAppium/tree/master/caps)
