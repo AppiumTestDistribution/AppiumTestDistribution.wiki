@@ -34,7 +34,7 @@
 
 ** Run test against certain devices connected **
 command to start runner
-mvn clean -Dtest=RunnerCukes test -Dudid=udid1,udid2,udid3
+UDIDS=udid1,udid2,udid3 mvn clean -Dtest=RunnerCukes test
 
 public class RunnerCukes {
     @Test 
