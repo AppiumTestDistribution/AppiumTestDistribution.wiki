@@ -1,10 +1,10 @@
 No changes to the existing test or ATD implementation. The only change you need to do is set username and password for cloud service as below
 
 ```
-CLOUD_USER=sauceuser CLOUD_KEY=saucepassword mvn clean -Dtest=Runner test
+CLOUD_USER=browserstack_user CLOUD_KEY=browserstack_password mvn clean -Dtest=Runner test
 ```
 
-Capabilities for running only on Sauce cloud should look as below:
+Capabilities for running only on BrowserStack cloud should look as below:
 
 ```
 {
@@ -20,7 +20,8 @@ Capabilities for running only on Sauce cloud should look as below:
   "iOS": {
     "platformName": "iOS",
     "app": {
-      "simulator": "https://github.com/saikrishna321/AppiumTestDistribution/blob/master/VodQAReactNative.zip?raw=true"
+      "simulator": "https://github.com/saikrishna321/AppiumTestDistribution/blob/master/VodQAReactNative.zip?raw=true",
+      "cloud": "bs://c45ee418d63142cea1f288e561fc970cf05a5a7d"
     },
     "deviceName": "iPhone",
     "wdaLaunchTimeout": 80000,
@@ -52,9 +53,7 @@ Capabilities for running only on Sauce cloud should look as below:
 }
 ```
 
-
-
-Capabilities for running on Browserstack cloud and locally connected devices should look as below:
+Capabilities for running on BrowserStack cloud and locally connected devices should look as below:
 
 ```
 {
@@ -69,7 +68,8 @@ Capabilities for running on Browserstack cloud and locally connected devices sho
   "iOS": {
     "platformName": "iOS",
     "app": {
-      "simulator": "https://github.com/saikrishna321/AppiumTestDistribution/blob/master/VodQAReactNative.zip?raw=true"
+      "simulator": "https://github.com/saikrishna321/AppiumTestDistribution/blob/master/VodQAReactNative.zip?raw=true",
+      "cloud": "bs://c45ee418d63142cea1f288e561fc970cf05a5a7d"
     },
     "deviceName": "iPhone",
     "wdaLaunchTimeout": 80000,
