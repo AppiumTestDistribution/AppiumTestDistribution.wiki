@@ -10,7 +10,9 @@ Capabilities for running only on Sauce cloud should look as below:
 {
   "android": {
     "automationName": "UIAutomator2",
-    "app": "https://github.com/shridharkalagi/AppiumSample/raw/master/VodQA.apk",
+    "app": {
+      "local": "https://github.com/shridharkalagi/AppiumSample/raw/master/VodQA.apk"
+    },
     "noSign": true
   },
   "iOS": {
@@ -54,15 +56,15 @@ Capabilities for running only on Sauce cloud should look as below:
 }
 ```
 
-
-
 Capabilities for running on Sauce cloud and locally connected devices should look as below:
 
 ```
 {
   "android": {
     "automationName": "UIAutomator2",
-    "app": "https://github.com/shridharkalagi/AppiumSample/raw/master/VodQA.apk",
+    "app": {
+      "local": "https://github.com/shridharkalagi/AppiumSample/raw/master/VodQA.apk"
+    },
     "noSign": true
   },
   "iOS": {
