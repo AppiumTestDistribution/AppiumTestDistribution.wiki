@@ -1,139 +1,61 @@
+## Changes required in your test framework
+
 1. Main runner class should look like this 
 
 ```
-public class RunnerCukes {
+import io.cucumber.testng.CucumberOptions;
+import org.testng.annotations.DataProvider;
 
-    @Test
-    public  void testCukesRunner() throws Exception {
-        ATDRunner parallelThread = new ATDRunner();
-        parallelThread.runner("output");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+@CucumberOptions(
+        plugin = {
+                "com.cucumber.listener.CucumberScenarioReporterListener",
+                "com.cucumber.listener.CucumberScenarioListener",
+        })
+    public class RunCukes extends AbstractTestNGCucumberTests {
+    public RunCukes() {
+        System.out.printf("ThreadID: %d: RunCucumberTest%n", Thread.currentThread().getId());
+    }
+
+    @Override
+    @DataProvider(parallel = true)
+    public Object[][] scenarios() {
+        System.out.printf("ThreadID: %d: in overridden scenarios%n",
+                Thread.currentThread().getId());
+        Object[][] scenarios = super.scenarios();
+        System.out.println(scenarios);
+        return scenarios;
     }
 }
 
 ```
 
-2. Extend your Steps to ExtentCucumberFormatter(It is a part of dependencies which takes care of starting appium server before every feature and destroys the appium server after the feature)
-
+If you want to add additional types of reports to be generated, you can add the same in the CucumberOptions, along with the plugins
+Example:
 ```
-public class SampleSteps extends ExtentCucumberFormatter {
-
-    @Given("^I have the this useless scenario$")
-    public void uselessScenario() {
-    }
-
-    @When("^I click on (\\d+) number")
-    public void I_sleep_for_seconds(int arg1) throws InterruptedException {
-        getDriver().findElementByXPath(".//*[@text="+arg1+"]").click();
-    }
-
-    @Then("^It should finnish$")
-    public void It_should_finnish() {
-    }
-}
+@CucumberOptions(
+        plugin = {
+                "com.cucumber.listener.CucumberScenarioReporterListener",
+                "com.cucumber.listener.CucumberScenarioListener",
+                "html:target/results.html",
+                "message:target/results.ndjson",
+                "timeline:target/timline"
+        })
 
 ```
 
-3. Make sure to change the framework property at the `config.properties` file to cucumber
+2. Make sure to change the framework property at the `config.properties` file to cucumber
 ```
 FRAMEWORK=cucumber
 ```
 
-4. Make sure your pom.xml is as below 
+## Run Test from CommandLine
 
+To run the cucumber tests sequentially
 ```
-<repositories>
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
-    </repositories>
-
-    <pluginRepositories>
-        <pluginRepository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </pluginRepository>
-    </pluginRepositories>
-
-    <dependencies>
-        <dependency>
-           <groupId>com.github.saikrishna321</groupId>
-           <artifactId>AppiumTestDistribution</artifactId>
-           <version>4.0.2</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.saikrishna321</groupId>
-            <artifactId>cucumber-jvm-parallel-plugin</artifactId>
-            <version>2.0.9</version>
-        </dependency>
-    </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>2.18.1</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>com.github.saikrishna321</groupId>
-                <artifactId>cucumber-jvm-parallel-plugin</artifactId>
-                <version>2.0.9</version>
-                <executions>
-                    <execution>
-                        <id>generateRunners</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>generateRunners</goal>
-                        </goals>
-                          <configuration>
-                            <!-- Mandatory -->
-                            <!-- comma separated list of package names to scan for glue code -->
-                            <glue>foo, bar</glue>
-                            <!-- These are the default values -->
-                            <!-- Where to output the generated tests -->
-                            <outputDirectory>src/test/java/output</outputDirectory>
-                            <!-- The directory containing your feature files.  -->
-                            <featuresDirectory>src/test/resources/features/</featuresDirectory>
-                            <!-- Directory where the cucumber report files shall be written  -->
-                            <cucumberOutputDir>target/cucumber-parallel</cucumberOutputDir>
-                            <!-- comma separated list of output formats -->
-                            <format>json</format>
-                            <!-- CucumberOptions.strict property -->
-                            <strict>true</strict>
-                            <!-- CucumberOptions.monochrome property -->
-                            <monochrome>true</monochrome>
-                            <!-- The tags to run, maps to CucumberOptions.tags property -->
-                            <tags>"@smoke"</tags>
-                            <!-- If set to true, only feature files containing the required tags shall be generated. -->
-                            <!-- Excluded tags (~@notMe) are ignored. -->
-                            <filterFeaturesByTags>false</filterFeaturesByTags>
-                            <!-- Generate TestNG runners instead of JUnit ones. -->
-                            <useTestNG>true</useTestNG>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
-
+Platform=android mvn clean -Dtest=RunCukes test 
 ```
 
-
-###Run Test from CommandLine
-
+To run the cucumber tests in parallel, say on 3 connected devices,
 ```
-Platform=android mvn clean -Dtest=RunnerCukes test
+Platform=android mvn clean -Dtest=RunCukes -Ddataproviderthreadcount=3 test 
 ```
-
-PS: If you encounter the following error `cucumber.runtime.CucumberException: java.io.IOException: Failed to create directory` try to run the tests without the `clean` goal.
