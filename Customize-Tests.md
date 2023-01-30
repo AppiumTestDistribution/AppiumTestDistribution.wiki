@@ -17,14 +17,3 @@
 
     }
     ```
-* Retry Annotation for handling flakiness or failure of the test.
-
-    ```
-    @Test(retryAnalyzer=Retry.class)
-    @RetryCount(maxRetryCount=2)
-    public void testWithRandomFailure() throws Exception  {
-        Your test steps...
-        ...
-        //This test will be re-executed the specified number of time if it fails.
-    }
-    ```
