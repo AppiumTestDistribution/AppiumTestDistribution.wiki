@@ -1,6 +1,7 @@
 ## REMOTE EXECUTION:
 
-* In order to execute distributed appium project on a remote host it is necessary to start a remote appium server on the host. Code for the server can be found here: https://github.com/hariharanwebmail/RemoteAppiumManager
+* In order to execute distributed appium project on a remote host appium-device-farm takes care please refer https://github.com/AppiumTestDistribution/appium-device-farm/wiki/Remote-Execution
+
 * It may be necessary to add the following to the pom.xml:
 ```
         <dependency>
@@ -32,6 +33,4 @@
 
 	Print only messages of level WARN or above in the package com.foo.
 	log4j.logger.com.foo=WARN
-``` 
-    
-Refer https://github.com/AppiumTestDistribution/appium-device-farm/wiki/Remote-Execution
+```
