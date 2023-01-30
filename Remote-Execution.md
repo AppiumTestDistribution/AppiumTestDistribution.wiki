@@ -34,8 +34,4 @@
 	log4j.logger.com.foo=WARN
 ``` 
     
-* run `mvn clean compile`
-* run `mvn package to create the jars
-* run `java -jar target/RemoteAppiumManager-1.2.jar -Dport=4567 to start the server at port 4567 as this is the default port used by the appium
-* you can enter http://your_ip:4567/ to see whether the server is running.
-* insert the host machine's IP in the hostMachines section in capabilities.json
+Refer https://github.com/AppiumTestDistribution/appium-device-farm/wiki/Remote-Execution
