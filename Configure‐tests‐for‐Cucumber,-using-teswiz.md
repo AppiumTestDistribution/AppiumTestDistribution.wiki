@@ -25,7 +25,7 @@ Command: `CONFIG=./configs/vodqa_local_config.properties PLATFORM=android TAG=sc
 ```
 
 Steps to get started:
-* Refer to [Getting started using teswiz](https://github.com/znsio/teswiz/blob/main/docs/GettingStartedUsingTeswiz-README.md)
+* Refer to [Getting started using teswiz](https://github.com/znsio/getting-started-with-teswiz/#step-to-start-using-tewiz-in-your-project)
 * [Running the sample tests](https://github.com/znsio/teswiz/blob/main/docs/SampleTests-README.md)
 
 If running the tests on a Windows OS machine, refer to the [FAQs](https://github.com/znsio/teswiz/blob/main/docs/FAQs-README.md).
